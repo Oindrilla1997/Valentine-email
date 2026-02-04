@@ -1,0 +1,237 @@
+:root{
+  --bg1:#fff1f5;
+  --bg2:#ffe4ec;
+  --ink:#2b2b2b;
+  --pink:#ff4d88;
+  --pink2:#ff77aa;
+  --shadow: 0 20px 60px rgba(0,0,0,.12);
+  --radius: 22px;
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  font-family:var(--font);
+  color:var(--ink);
+  background: radial-gradient(circle at 20% 20%, var(--bg2), var(--bg1));
+  overflow-x:hidden;
+}
+
+.card{
+  width:min(680px, 92vw);
+  background: #fffdf7;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:28px;
+  border:1px solid rgba(0,0,0,.08);
+  position: relative;
+}
+
+/* postage stamp vibe */
+.card:before{
+  content:"";
+  position:absolute;
+  top:16px; right:16px;
+  width:78px; height:78px;
+  border-radius:18px;
+  background: linear-gradient(135deg, rgba(255,77,136,.25), rgba(255,200,120,.18));
+  border: 1px dashed rgba(0,0,0,.18);
+  transform: rotate(6deg);
+  opacity:.85;
+}
+
+/* dashed border like a letter */
+.card:after{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(0,0,0,.16);
+  pointer-events:none;
+}
+
+h1{margin:0 0 10px; font-size:28px; letter-spacing: -.3px}
+p{margin:0 0 14px; line-height:1.5}
+
+.row{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px}
+
+.btn{
+  appearance:none;
+  border:0;
+  border-radius:18px;
+  padding:12px 16px;
+  font-weight:800;
+  cursor:pointer;
+  background: #fff;
+  border: 2px solid rgba(0,0,0,.08);
+  transition: transform .06s ease, background .2s ease, border-color .2s ease;
+}
+.btn:hover{transform: translateY(-1px); border-color: rgba(0,0,0,.15)}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+.btn.primary{
+  background: linear-gradient(135deg, var(--pink), var(--pink2));
+  color:#fff;
+  border-color: transparent;
+}
+.btn.ghost{background:transparent}
+.small{opacity:.75; font-size:13px}
+
+/* Progress bar */
+.progress{
+  height:10px;
+  background: rgba(0,0,0,.07);
+  border-radius: 999px;
+  overflow:hidden;
+  margin: 16px 0 18px;
+}
+.bar{
+  height:100%;
+  width:0%;
+  background: linear-gradient(135deg, var(--pink), var(--pink2));
+  border-radius: 999px;
+  transition: width .25s ease;
+}
+
+.option{
+  width:100%;
+  text-align:left;
+  padding:14px 16px;
+  border-radius:18px;
+  margin:10px 0;
+  background:#fff;
+  border:2px solid rgba(0,0,0,.08);
+  cursor:pointer;
+  font-weight:750;
+}
+.option:hover{border-color: rgba(0,0,0,.16)}
+.option.correct{border-color: rgba(30,180,90,.45)}
+.option.wrong{border-color: rgba(255,70,70,.45)}
+
+/* Photo inside question */
+.qimg{
+  width: 100%;
+  height: 320px;            /* change this if you want taller/shorter */
+  object-fit: contain;      /* KEY: shows full image, no cropping */
+  object-position: center;
+  border-radius: 18px;
+  border: 2px solid rgba(0,0,0,.10);
+  margin: 12px 0 10px;
+  background: #fff;         /* the “photo paper” background */
+  box-shadow: 0 12px 30px rgba(0,0,0,.10);
+  padding: 10px;            /* adds a cute white mat */
+}
+
+.qimg{
+  /* keep the above */
+  background: linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,.92));
+}
+
+
+/* Welcome screen "letter" styling */
+.letterHeader{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:10px;
+}
+.badge{
+  font-weight:900;
+  font-size:13px;
+  padding:8px 10px;
+  border-radius:999px;
+  border:1px dashed rgba(0,0,0,.22);
+  background: rgba(255,77,136,.10);
+}
+.tofrom{
+  display:grid;
+  gap:8px;
+  padding:14px 14px;
+  border-radius:18px;
+  border:1.5px dashed rgba(0,0,0,.18);
+  background: rgba(255,255,255,.7);
+  margin: 12px 0 6px;
+}
+.tofrom div{
+  display:flex;
+  gap:10px;
+  align-items:baseline;
+}
+.tofrom b{
+  min-width:54px;
+  font-size:13px;
+  opacity:.7;
+}
+.hand{
+  font-size:22px;
+  line-height:1;
+}
+.seal{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:8px;
+  padding:10px 12px;
+  border-radius:18px;
+  border:1px solid rgba(0,0,0,.10);
+  background: linear-gradient(135deg, rgba(255,77,136,.12), rgba(255,200,120,.10));
+}
+
+/* Toast for "SYSTEM ERROR" */
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: rgba(20,20,20,.92);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, transform .18s ease;
+  max-width: min(560px, 92vw);
+  text-align: center;
+}
+.toast.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+.toast.error{
+  border: 2px solid rgba(255,80,80,.6);
+}
+@keyframes glitch {
+  0% { transform: translateX(-50%) translateY(-4px); filter:none; }
+  20% { transform: translateX(-50%) translateY(-4px) translateX(-3px); filter: blur(.3px); }
+  40% { transform: translateX(-50%) translateY(-4px) translateX(3px); filter: blur(.2px); }
+  60% { transform: translateX(-50%) translateY(-4px) translateX(-2px); }
+  80% { transform: translateX(-50%) translateY(-4px) translateX(2px); }
+  100% { transform: translateX(-50%) translateY(-4px); filter:none; }
+}
+.toast.glitch{ animation: glitch .35s linear 2; }
+
+/* Confetti */
+#confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.conf{
+  position:absolute;
+  width:10px; height:14px;
+  opacity:.9;
+  transform: translateY(-20px);
+  animation: fall 1.6s linear forwards;
+  border-radius: 4px;
+}
+@keyframes fall{
+  to{ transform: translateY(110vh) rotate(540deg); opacity:1; }
+}
